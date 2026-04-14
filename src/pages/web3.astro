@@ -1,0 +1,349 @@
+---
+// Standalone Web3 landing page hero
+const VIDEO_URL =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260217_030345_246c0224-10a4-422c-b324-070b7c0eceda.mp4';
+
+const NAV_LINKS = ['Get Started', 'Developers', 'Features', 'Resources'] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web3 at the Speed of Experience</title>
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <section class="hero">
+
+      <!-- ── Background video ─────────────────────────────────── -->
+      <video
+        class="hero__video"
+        src={VIDEO_URL}
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      ></video>
+
+      <!-- ── 50% black overlay ─────────────────────────────────── -->
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <!-- ── Content layer ─────────────────────────────────────── -->
+      <div class="hero__content-layer">
+
+        <!-- ── Navbar ────────────────────────────────────────── -->
+        <nav class="navbar" aria-label="Main navigation">
+          <!-- Left: logo + links -->
+          <div class="navbar__left">
+            <a href="/" class="navbar__logo" aria-label="Home">LOGOIPSUM</a>
+
+            <ul class="navbar__links" role="list">
+              {NAV_LINKS.map((label) => (
+                <li>
+                  <a href="#" class="navbar__link">
+                    {label}
+                    <svg
+                      class="navbar__chevron"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Right: waitlist pill (dark) -->
+          <a href="#waitlist" class="pill pill--dark" aria-label="Join the waitlist">
+            <span class="pill__glow" aria-hidden="true"></span>
+            <span class="pill__inner pill__inner--dark">Join Waitlist</span>
+          </a>
+        </nav>
+
+        <!-- ── Hero body ──────────────────────────────────────── -->
+        <div class="hero__body">
+
+          <!-- Badge -->
+          <div class="badge" role="note">
+            <span class="badge__dot" aria-hidden="true"></span>
+            <span class="badge__pre">Early access available from</span>
+            <span class="badge__date">May 1, 2026</span>
+          </div>
+
+          <!-- Heading -->
+          <h1 class="hero__heading">
+            Web3 at the Speed of Experience
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="hero__subtitle">
+            Powering seamless experiences and real-time connections, EOS is the base
+            for creators who move with purpose, leveraging resilience, speed, and
+            scale to shape the future.
+          </p>
+
+          <!-- CTA pill (white) -->
+          <a href="#waitlist" class="pill pill--white" aria-label="Join the waitlist">
+            <span class="pill__glow pill__glow--white" aria-hidden="true"></span>
+            <span class="pill__inner pill__inner--white">Join Waitlist</span>
+          </a>
+
+        </div><!-- /hero__body -->
+      </div><!-- /hero__content-layer -->
+    </section>
+  </body>
+</html>
+
+<style is:global>
+  /* ── Reset ────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  body { -webkit-font-smoothing: antialiased; font-family: 'General Sans', system-ui, sans-serif; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  /* ── Hero section ─────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── Video ────────────────────────────────────────────────── */
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ── Overlay ──────────────────────────────────────────────── */
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.50);
+  }
+
+  /* ── Content layer ────────────────────────────────────────── */
+  .hero__content-layer {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  /* ── Navbar ───────────────────────────────────────────────── */
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 120px;
+  }
+
+  .navbar__left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .navbar__logo {
+    display: flex;
+    align-items: center;
+    width: 187px;
+    height: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .navbar__link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    transition: opacity 0.15s;
+  }
+  .navbar__link:hover { opacity: 0.7; }
+
+  .navbar__chevron {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ── Join Waitlist pill (shared base) ─────────────────────── */
+  .pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 0.6px solid rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .pill:hover { opacity: 0.85; }
+
+  /* Glow streak — white blurred blob at the top */
+  .pill__glow {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.55);
+    filter: blur(8px);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* White glow variant (for white pill — slightly dimmer) */
+  .pill__glow--white {
+    background: rgba(255, 255, 255, 0.4);
+    filter: blur(6px);
+  }
+
+  /* Inner pill container */
+  .pill__inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 11px 29px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    line-height: 1;
+  }
+
+  /* Dark variant (navbar): black bg + white text */
+  .pill--dark .pill__inner--dark {
+    background: #000;
+    color: #fff;
+  }
+
+  /* White variant (CTA): white bg + black text */
+  .pill--white {
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+  .pill--white .pill__inner--white {
+    background: #fff;
+    color: #000;
+  }
+
+  /* ── Hero body ─────────────────────────────────────────────── */
+  .hero__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 280px 24px 102px;
+    gap: 40px;
+  }
+
+  /* ── Badge ─────────────────────────────────────────────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 20px;
+    padding: 6px 14px;
+  }
+
+  .badge__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .badge__pre {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.60);
+  }
+
+  .badge__date {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  /* ── Heading ───────────────────────────────────────────────── */
+  .hero__heading {
+    margin: 0;
+    max-width: 613px;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 500;
+    line-height: 1.28;
+    /* Gradient: solid white ~28% → transparent black ~115° */
+    background: linear-gradient(144.5deg, #ffffff 28%, rgba(0, 0, 0, 0) 115%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Subtitle ──────────────────────────────────────────────── */
+  .hero__subtitle {
+    margin: -16px 0 0;
+    max-width: 680px;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.70);
+    line-height: 1.65;
+  }
+
+  /* ── Responsive ────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 20px 24px;
+    }
+
+    .navbar__links {
+      display: none;
+    }
+
+    .hero__body {
+      padding-top: 200px;
+    }
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+import { SITE, NAV_ITEMS, SERVICES } from '../utils/constants';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <a href="/" class="footer-logo" aria-label={`${SITE.name} — inicio`}>
+        {SITE.name}
+      </a>
+      <p class="footer-tagline">{SITE.description}</p>
+    </div>
+
+    <!-- Navigation column -->
+    <nav aria-label="Navegación del pie de página">
+      <h2 class="footer-heading">Páginas</h2>
+      <ul role="list" class="footer-links">
+        {NAV_ITEMS.filter((n) => !n.cta).map(({ label, href }) => (
+          <li><a href={href} class="footer-link">{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Services column -->
+    <nav aria-label="Servicios">
+      <h2 class="footer-heading">Servicios</h2>
+      <ul role="list" class="footer-links">
+        {SERVICES.map(({ title, href }) => (
+          <li><a href={href} class="footer-link">{title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Contact column -->
+    <div class="footer-contact">
+      <h2 class="footer-heading">Contacto</h2>
+      <ul role="list" class="footer-links">
+        <li>
+          <a href={`mailto:hola@ataisolutions.com`} class="footer-link">
+            hola@ataisolutions.com
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/company/ataisolutions"
+            class="footer-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            href={`https://twitter.com/${SITE.twitterHandle.replace('@', '')}`}
+            class="footer-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Twitter / X
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">
+      &copy; {year} {SITE.name}. Todos los derechos reservados.
+    </p>
+    <div class="footer-legal">
+      <a href="/privacidad" class="footer-link">Privacidad</a>
+      <a href="/terminos" class="footer-link">Términos</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid hsl(var(--color-border));
+    background-color: hsl(var(--color-surface));
+    padding-top: var(--space-12);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--space-8);
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+  }
+
+  .footer-logo {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: hsl(var(--color-text));
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-tagline {
+    font-size: 0.875rem;
+    color: hsl(var(--color-text-muted));
+    line-height: 1.6;
+    max-width: 22ch;
+  }
+
+  .footer-heading {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: hsl(var(--color-text-muted));
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-link {
+    font-size: 0.9375rem;
+    color: hsl(var(--color-text-muted));
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .footer-link:hover {
+    color: hsl(var(--color-text));
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+    padding-block: var(--space-6);
+    margin-top: var(--space-10);
+    border-top: 1px solid hsl(var(--color-border));
+  }
+
+  .footer-copy {
+    font-size: 0.875rem;
+    color: hsl(var(--color-text-muted));
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .footer-legal .footer-link {
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 64rem) {
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

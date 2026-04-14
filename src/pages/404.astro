@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NAV_ITEMS } from '../utils/constants';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscás no existe o fue movida."
+  noindex={true}
+>
+  <section class="error-section section">
+    <div class="container error-inner">
+      <div class="error-code" aria-hidden="true">404</div>
+
+      <h1 class="error-title" data-animate="fade-up">
+        Página no encontrada
+      </h1>
+
+      <p class="error-desc" data-animate="fade-up" data-delay="100">
+        El link que seguiste está roto o la página fue eliminada.
+        No te preocupes — desde acá podés volver al camino correcto.
+      </p>
+
+      <div class="error-actions" data-animate="fade-up" data-delay="200">
+        <a href="/" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
+          Ir al inicio
+        </a>
+        <a href="/contacto" class="btn btn-secondary">Contactanos</a>
+      </div>
+
+      <nav class="error-nav" aria-label="Páginas sugeridas">
+        <p class="error-nav-label">O visitá estas páginas:</p>
+        <ul class="error-nav-list" role="list">
+          {NAV_ITEMS.filter((n) => !n.cta && n.href !== '/').map(({ label, href }) => (
+            <li>
+              <a href={href} class="error-nav-link">
+                {label}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .error-section {
+    min-height: calc(100dvh - 4rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .error-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+    max-width: 36rem;
+  }
+
+  .error-code {
+    font-family: var(--font-heading);
+    font-size: clamp(6rem, 18vw, 12rem);
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px hsl(var(--color-border));
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  .error-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin: 0;
+  }
+
+  .error-desc {
+    font-size: 1.0625rem;
+    color: hsl(var(--color-text-muted));
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .error-actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .error-nav {
+    margin-top: var(--space-4);
+    border-top: 1px solid hsl(var(--color-border));
+    padding-top: var(--space-6);
+    width: 100%;
+  }
+
+  .error-nav-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: hsl(var(--color-text-subtle));
+    margin: 0 0 var(--space-3);
+  }
+
+  .error-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .error-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: hsl(var(--color-text-muted));
+    text-decoration: none;
+    transition: color 0.15s, background-color 0.15s;
+  }
+
+  .error-nav-link:hover {
+    color: hsl(var(--color-text));
+    background-color: hsl(var(--color-surface));
+  }
+</style>

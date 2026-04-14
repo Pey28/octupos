@@ -1,0 +1,241 @@
+---
+import { NAV_ITEMS, SITE } from '../utils/constants';
+
+const pathname = new URL(Astro.request.url).pathname;
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <!-- Logo -->
+    <a href="/" class="logo" aria-label={`${SITE.name} — inicio`}>
+      <span class="logo-text">{SITE.name}</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav aria-label="Navegación principal">
+      <ul role="list" class="nav-list">
+        {NAV_ITEMS.map(({ label, href, cta }) => (
+          <li>
+            <a
+              href={href}
+              class:list={['nav-link', { 'nav-link--cta': cta, 'nav-link--active': isActive(href) }]}
+              aria-current={isActive(href) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Mobile menu toggle -->
+    <button
+      id="menu-toggle"
+      class="menu-toggle"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+    >
+      <span class="hamburger" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Menú móvil" hidden>
+    <ul role="list" class="mobile-nav-list">
+      {NAV_ITEMS.map(({ label, href, cta }) => (
+        <li>
+          <a
+            href={href}
+            class:list={['mobile-nav-link', { 'mobile-nav-link--cta': cta }]}
+            aria-current={isActive(href) ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle') as HTMLButtonElement;
+  const menu = document.getElementById('mobile-menu') as HTMLElement;
+
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Abrir menú' : 'Cerrar menú');
+    menu.hidden = expanded;
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!menu.hidden && !menu.contains(e.target as Node) && e.target !== toggle) {
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+    }
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: hsl(var(--color-bg) / 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid hsl(var(--color-border));
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+    height: 4rem;
+    gap: var(--space-4);
+  }
+
+  .logo {
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: hsl(var(--color-text));
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: hsl(var(--color-text-muted));
+    text-decoration: none;
+    transition: color 0.15s, background-color 0.15s;
+  }
+
+  .nav-link:hover,
+  .nav-link--active {
+    color: hsl(var(--color-text));
+    background-color: hsl(var(--color-surface));
+  }
+
+  .nav-link--cta {
+    background-color: hsl(var(--color-accent));
+    color: hsl(var(--color-accent-fg));
+    font-weight: 600;
+  }
+
+  .nav-link--cta:hover {
+    background-color: hsl(var(--color-accent-hover));
+    color: hsl(var(--color-accent-fg));
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 0.375rem;
+  }
+
+  .hamburger,
+  .hamburger::before,
+  .hamburger::after {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background-color: hsl(var(--color-text));
+    border-radius: 2px;
+    transition: transform 0.2s;
+  }
+
+  .hamburger {
+    position: relative;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .hamburger::before { top: -6px; }
+  .hamburger::after  { top: 6px; }
+
+  .mobile-menu {
+    border-top: 1px solid hsl(var(--color-border));
+    padding-block: var(--space-2);
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: hsl(var(--color-text-muted));
+    text-decoration: none;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link[aria-current='page'] {
+    color: hsl(var(--color-text));
+    background-color: hsl(var(--color-surface));
+  }
+
+  .mobile-nav-link--cta {
+    background-color: hsl(var(--color-accent));
+    color: hsl(var(--color-accent-fg));
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 48rem) {
+    nav:not(.mobile-menu) { display: none; }
+    .menu-toggle { display: flex; }
+  }
+</style>

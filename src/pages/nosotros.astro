@@ -1,0 +1,341 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const values = [
+  {
+    title: 'Impacto primero',
+    body: 'Medimos el éxito en horas ahorradas, ingresos generados y procesos eliminados — no en líneas de código o tecnologías usadas.',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/></svg>`,
+  },
+  {
+    title: 'Transparencia total',
+    body: 'Comunicamos avances, obstáculos y decisiones en tiempo real. Sin sorpresas en entregables ni en precios.',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>`,
+  },
+  {
+    title: 'Propiedad del cliente',
+    body: 'Todo el código, datos y documentación que construimos son 100% tuyos desde el primer día. Sin vendor lock-in.',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="11" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`,
+  },
+  {
+    title: 'Aprendizaje continuo',
+    body: 'La IA evoluciona rápido. Nuestro equipo está permanentemente actualizado para que tus soluciones no queden obsoletas.',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>`,
+  },
+];
+
+const process = [
+  {
+    step: '01',
+    title: 'Escuchamos antes de proponer',
+    body: 'La primera semana la pasamos entendiendo tu negocio, tus datos y tus cuellos de botella. Solo entonces diseñamos.',
+  },
+  {
+    step: '02',
+    title: 'Iteramos en semanas, no meses',
+    body: 'Sprints de dos semanas con demos reales. Ajustamos prioridades si el negocio cambia — porque el negocio siempre cambia.',
+  },
+  {
+    step: '03',
+    title: 'Entregamos con documentación',
+    body: 'Cada automatización viene con documentación de arquitectura, runbook operativo y transfer de conocimiento a tu equipo.',
+  },
+  {
+    step: '04',
+    title: 'Mantenemos lo que construimos',
+    body: 'Ofrecemos soporte post-lanzamiento y planes de mantenimiento para que tus agentes sigan funcionando mientras tu empresa escala.',
+  },
+];
+---
+
+<BaseLayout
+  title="Nosotros"
+  description="Conocé el equipo y la filosofía detrás de Atai Solutions — empresa de agentes de IA y automatización en Costa Rica."
+>
+  <!-- ═══ PAGE HERO ═══════════════════════════════════════════════ -->
+  <section class="page-hero section">
+    <div class="container">
+      <span class="badge" data-animate="fade-in">Quiénes somos</span>
+      <h1 class="page-title" data-animate="fade-up" data-delay="100">
+        Construimos la IA que<br />
+        <span class="text-gradient">trabaja con vos</span>
+      </h1>
+      <p class="page-desc" data-animate="fade-up" data-delay="200">
+        Somos un equipo de ingenieros y especialistas en IA con base en
+        Costa Rica, enfocados en hacer que la inteligencia artificial sea
+        práctica, medible y accesible para empresas latinoamericanas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ MISIÓN ══════════════════════════════════════════════════ -->
+  <section class="mission section--sm" aria-labelledby="mission-heading">
+    <div class="container mission-grid">
+      <div class="mission-text" data-animate="fade-right">
+        <p class="section-label">Nuestra misión</p>
+        <h2 id="mission-heading" class="section-title">
+          Democratizar la IA para<br />empresas que crecen
+        </h2>
+        <p class="section-body">
+          En Atai Solutions creemos que los agentes de inteligencia artificial
+          no son solo para grandes corporaciones con presupuestos millonarios.
+          Nuestra misión es hacer que cualquier empresa — desde una pyme hasta
+          una empresa mediana — pueda automatizar sus procesos críticos y
+          competir en igualdad de condiciones.
+        </p>
+        <p class="section-body" style="margin-top: 1rem;">
+          Nacimos en Costa Rica con la visión de convertirnos en el socio
+          tecnológico de referencia para la transformación digital en
+          América Latina.
+        </p>
+      </div>
+
+      <div class="mission-visual" data-animate="fade-left">
+        <div class="mission-card card">
+          <blockquote class="mission-quote">
+            <p>
+              "No automatizamos por automatizar. Cada workflow que diseñamos
+              tiene que tener un impacto claro y medible en el negocio del
+              cliente. Si no hay ROI, no hay solución."
+            </p>
+            <footer class="mission-quote-author">
+              — Equipo Atai Solutions
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ VALORES ════════════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="values-heading">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <p class="section-label">En qué creemos</p>
+        <h2 id="values-heading" class="section-title">Nuestros valores</h2>
+      </div>
+      <div class="values-grid">
+        {values.map((val, i) => (
+          <div
+            class="value-card card"
+            data-animate="fade-up"
+            data-delay={String(i * 100)}
+          >
+            <div class="value-icon" aria-hidden="true" set:html={val.icon} />
+            <h3 class="value-title">{val.title}</h3>
+            <p class="value-body">{val.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CÓMO TRABAJAMOS ════════════════════════════════════════ -->
+  <section class="section how-section" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <p class="section-label">Nuestra metodología</p>
+        <h2 id="how-heading" class="section-title">
+          Cómo trabajamos
+        </h2>
+        <p class="section-body">
+          Seguimos un proceso claro que minimiza el riesgo y maximiza
+          la velocidad de entrega.
+        </p>
+      </div>
+
+      <ol class="process-list" role="list">
+        {process.map((item, i) => (
+          <li class="process-step" data-animate="fade-up" data-delay={String(i * 100)}>
+            <span class="process-number" aria-hidden="true">{item.step}</span>
+            <div>
+              <h3 class="process-title">{item.title}</h3>
+              <p class="process-body">{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ════════════════════════════════════════════════════ -->
+  <section class="section--sm" aria-labelledby="about-cta-heading">
+    <div class="container">
+      <div class="cta-strip card" data-animate="zoom-in">
+        <div>
+          <h2 id="about-cta-heading" class="cta-title">
+            ¿Querés conocer al equipo?
+          </h2>
+          <p class="cta-body">
+            Agendá una llamada gratuita y charlamos sobre tu negocio.
+          </p>
+        </div>
+        <a href="/contacto" class="btn btn-primary">Agendar llamada</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-bottom: var(--space-12); }
+
+  .page-title {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    margin-block: var(--space-4);
+    max-width: 16ch;
+  }
+
+  .page-desc {
+    font-size: 1.125rem;
+    color: hsl(var(--color-text-muted));
+    max-width: 56ch;
+  }
+
+  /* ── Mission ─────────────────────────────────────────────── */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .mission-card {
+    padding: var(--space-8);
+    background: linear-gradient(
+      135deg,
+      hsl(var(--color-surface)),
+      hsl(var(--color-accent) / 0.06)
+    );
+  }
+
+  .mission-quote p {
+    font-size: 1.125rem;
+    font-style: italic;
+    color: hsl(var(--color-text));
+    line-height: 1.7;
+    margin: 0 0 var(--space-4);
+  }
+
+  .mission-quote-author {
+    font-size: 0.875rem;
+    color: hsl(var(--color-accent-hover));
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ── Values ──────────────────────────────────────────────── */
+  .section-header { margin-bottom: var(--space-12); }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  .value-card {
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .value-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: hsl(var(--color-accent-hover));
+    padding: 0.5rem;
+    background: hsl(var(--color-accent) / 0.1);
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--color-accent) / 0.2);
+  }
+  .value-icon svg { width: 100%; height: 100%; }
+
+  .value-title {
+    font-size: 1.125rem;
+    color: hsl(var(--color-text));
+    margin: 0;
+  }
+
+  .value-body {
+    font-size: 0.9375rem;
+    color: hsl(var(--color-text-muted));
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ── Process ─────────────────────────────────────────────── */
+  .how-section {
+    background: linear-gradient(to bottom, transparent, hsl(var(--color-surface) / 0.4), transparent);
+  }
+
+  .process-list {
+    list-style: none;
+    margin: var(--space-10) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .process-step {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+    border-bottom: 1px solid hsl(var(--color-border));
+    align-items: start;
+  }
+  .process-step:last-child { border-bottom: none; }
+
+  .process-number {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: hsl(var(--color-accent) / 0.25);
+    line-height: 1;
+  }
+
+  .process-title {
+    font-size: 1.25rem;
+    color: hsl(var(--color-text));
+    margin: 0 0 var(--space-3);
+  }
+
+  .process-body {
+    font-size: 0.9375rem;
+    color: hsl(var(--color-text-muted));
+    line-height: 1.7;
+    max-width: 65ch;
+    margin: 0;
+  }
+
+  /* ── CTA strip ───────────────────────────────────────────── */
+  .cta-strip {
+    padding: var(--space-8) var(--space-10);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    flex-wrap: wrap;
+  }
+
+  .cta-title {
+    font-size: 1.375rem;
+    margin: 0 0 var(--space-2);
+    color: hsl(var(--color-text));
+  }
+
+  .cta-body {
+    font-size: 0.9375rem;
+    color: hsl(var(--color-text-muted));
+    margin: 0;
+  }
+
+  /* ── Responsive ──────────────────────────────────────────── */
+  @media (max-width: 52rem) {
+    .mission-grid  { grid-template-columns: 1fr; }
+    .values-grid   { grid-template-columns: 1fr; }
+    .process-step  { grid-template-columns: 1fr; }
+    .process-number { font-size: 1.25rem; }
+  }
+</style>

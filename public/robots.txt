@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /404
+Disallow: /api/
+
+Sitemap: https://ataisolutions.com/sitemap-index.xml
